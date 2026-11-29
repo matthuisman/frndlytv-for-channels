@@ -1,0 +1,15 @@
+services:
+  frndly-guide:
+    build: .
+    container_name: frndly-guide
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8184}:8080"
+    environment:
+      DAYS: ${DAYS:-3}
+      REFRESH_HOURS: ${REFRESH_HOURS:-24}
+    volumes:
+      - data:/data
+
+volumes:
+  data:
