@@ -1,4 +1,3 @@
-import os
 import time
 import requests
 
@@ -151,11 +150,6 @@ class Frndly(object):
         rows = self._request('https://frndlytv-api.revlet.net/service/api/v1/tvguide/channels?skip_tabs=0')['data']
         if not rows:
             msg = 'No channels returned. This is most likely due to your IP address location.'
-            if os.getenv('IS_DOCKER'):
-                msg += ' You can spoof an IP address for a supported location using IP environment variable. eg. --env "IP=72.229.28.185" for Manhattan, New York.'
-            else:
-                msg += ' You can spoof an IP address for a supported location using IP cmdline argument. eg. --IP 72.229.28.185 for Manhattan, New York.'
-            msg += ' This may not work with all channels.'
             raise Exception(msg)
         return [x for x in rows if x.get('metadata',{}).get('isChannelBanner', '').lower() != 'true']
 
